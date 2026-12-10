@@ -1,0 +1,938 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Euchin Dale A. Castilla | Personal Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #080808;
+    color: white;
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+img {
+    max-width: 100%;
+}
+
+/* WELCOME SCREEN */
+
+#welcome {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+    background:
+        radial-gradient(circle at top, #25143f, #080808 65%);
+}
+
+.welcome-content {
+    max-width: 600px;
+    animation: appear 1s ease;
+}
+
+.welcome-image {
+    width: 175px;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #a78bfa;
+    box-shadow: 0 0 35px #8b5cf680;
+    margin-bottom: 22px;
+}
+
+.welcome-tag {
+    color: #a78bfa;
+    letter-spacing: 3px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.welcome-content h1 {
+    font-size: clamp(30px, 6vw, 48px);
+    margin: 12px 0;
+    line-height: 1.2;
+}
+
+.welcome-content h2 {
+    color: #a78bfa;
+    font-size: 19px;
+    font-weight: normal;
+}
+
+.welcome-content p {
+    color: #ccc;
+    margin: 20px 0 28px;
+}
+
+.explore-btn,
+.back-btn {
+    display: inline-block;
+    padding: 14px 28px;
+    background: #7c3aed;
+    color: white;
+    text-decoration: none;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.explore-btn:hover,
+.back-btn:hover {
+    background: #a78bfa;
+    transform: translateY(-4px);
+}
+
+.welcome-footer {
+    margin-top: 35px;
+    color: #777;
+    font-size: 12px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* MAIN PORTFOLIO */
+
+#portfolio {
+    display: none;
+    animation: appear .7s ease;
+}
+
+header {
+    background: #000;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #382454;
+    box-shadow: 0 3px 15px #00000080;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #a78bfa;
+}
+
+.container {
+    width: 88%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+section {
+    padding: 65px 0;
+    scroll-margin-top: 85px;
+}
+
+.section-title {
+    margin-bottom: 25px;
+}
+
+.section-title h2 {
+    font-size: 30px;
+    color: #a78bfa;
+}
+
+.section-title p {
+    color: #aaa;
+}
+
+/* HOME */
+
+.hero {
+    min-height: 480px;
+    display: grid;
+    grid-template-columns: 1.4fr .8fr;
+    align-items: center;
+    gap: 35px;
+    padding: 65px 0;
+}
+
+.tag {
+    color: #a78bfa;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+.hero h2 {
+    color: #a78bfa;
+    font-size: 23px;
+}
+
+.hero p {
+    color: #ccc;
+    margin: 18px 0 25px;
+}
+
+.button {
+    display: inline-block;
+    background: #7c3aed;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .3s;
+}
+
+.button:hover {
+    background: #9b5cff;
+    transform: translateY(-3px);
+}
+
+/* PROFILE */
+
+.profile {
+    background: #151515;
+    padding: 35px 25px;
+    border: 1px solid #49316f;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 12px 35px #00000080;
+    transition: .3s;
+}
+
+.profile:hover {
+    transform: translateY(-5px);
+}
+
+.profile img {
+    width: 170px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #8b5cf6;
+    margin-bottom: 15px;
+}
+
+.profile p {
+    color: #bbb;
+}
+
+/* CARDS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.card {
+    background: #141414;
+    border: 1px solid #30233f;
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 7px 22px #00000060;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #8b5cf6;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #a78bfa;
+}
+
+.card p {
+    margin: 8px 0;
+    color: #ccc;
+    overflow-wrap: anywhere;
+}
+
+/* SKILLS */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skills span {
+    background: #21152f;
+    color: #c4a5ff;
+    border: 1px solid #593a82;
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* CERTIFICATES */
+
+.certificate-group {
+    margin-top: 30px;
+}
+
+.certificate-group h3 {
+    color: #a78bfa;
+    font-size: 22px;
+    margin-bottom: 18px;
+    border-left: 4px solid #8b5cf6;
+    padding-left: 12px;
+}
+
+.certificates {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.certificate {
+    background: #141414;
+    border: 1px solid #30233f;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 7px 22px #00000060;
+    transition: .3s;
+}
+
+.certificate:hover {
+    transform: translateY(-6px);
+    border-color: #8b5cf6;
+}
+
+.certificate-image {
+    display: block;
+    background: #202020;
+}
+
+.certificate img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    display: block;
+}
+
+.certificate-info {
+    padding: 18px;
+}
+
+.certificate-info h4 {
+    color: white;
+}
+
+.certificate-info p {
+    color: #aaa;
+    font-size: 14px;
+    margin: 5px 0 12px;
+}
+
+.certificate-info a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+/* CONTACT */
+
+.contact a {
+    color: #a78bfa;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.contact a:hover {
+    color: white;
+    text-decoration: underline;
+}
+
+/* FOOTER */
+
+footer {
+    background: #000;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    border-top: 1px solid #30233f;
+}
+
+footer p {
+    margin: 5px 0;
+    color: #bbb;
+}
+
+/* BACK BUTTON AREA */
+
+.back-area {
+    text-align: center;
+    padding: 35px 15px;
+}
+
+/* TABLET */
+
+@media (max-width: 760px) {
+    header {
+        flex-direction: column;
+        align-items: center;
+        padding: 16px 5%;
+    }
+
+    nav {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        gap: 20px;
+        padding: 5px 0 10px;
+        scrollbar-width: none;
+    }
+
+    nav::-webkit-scrollbar {
+        display: none;
+    }
+
+    nav a {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 35px 0;
+    }
+
+    .profile {
+        max-width: 350px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .certificates {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    section {
+        padding: 45px 0;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+    .container {
+        width: 90%;
+    }
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero h2 {
+        font-size: 19px;
+    }
+
+    .section-title h2 {
+        font-size: 25px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .certificates {
+        grid-template-columns: 1fr;
+    }
+
+    .certificate img {
+        height: auto;
+        max-height: 280px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- FIRST PAGE: WELCOME -->
+
+<div id="welcome">
+
+    <div class="welcome-content">
+
+        <p class="welcome-tag">
+            WELCOME TO MY PERSONAL WEBSITE
+        </p>
+
+        <br>
+
+        <img src="images/profile.jpg"
+             alt="Euchin Dale Profile Photo"
+             class="welcome-image">
+
+        <h1>Euchin Dale A. Castilla</h1>
+
+        <h2>College Student | Future IT Professional</h2>
+
+        <p>
+            Learning Today, Building Tomorrow.
+            <br>
+            Discover my journey, skills, education,
+            achievements, and experiences.
+        </p>
+
+        <button class="explore-btn"
+                onclick="openPortfolio()">
+            Explore My Portfolio →
+        </button>
+
+        <div class="welcome-footer">
+            © 2026 Euchin Dale A. Castilla
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SECOND PAGE: COMPLETE PORTFOLIO -->
+
+<div id="portfolio">
+
+<header>
+
+    <div class="logo">
+        MY<span>PORTFOLIO</span>
+    </div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+
+<div class="hero" id="home">
+
+    <div>
+
+        <div class="tag">
+            WELCOME TO MY PERSONAL PORTFOLIO
+        </div>
+
+        <h1>
+            Hello, I'm<br>
+            Euchin Dale A. Castilla.
+        </h1>
+
+        <h2>
+            College Student | Future IT Professional
+        </h2>
+
+        <p>
+            Welcome to my personal portfolio! I am a motivated
+            and dedicated student who is passionate about
+            learning, improving my skills, and exploring new
+            opportunities. This website showcases my
+            educational background, skills, achievements,
+            and certificates.
+        </p>
+
+        <a href="#certificates" class="button">
+            View My Certificates
+        </a>
+
+    </div>
+
+    <div class="profile">
+
+        <img src="images/profile.jpg"
+             alt="My Profile Photo">
+
+        <h2>Euchin Dale A. Castilla</h2>
+
+        <p>Learning Today, Building Tomorrow.</p>
+
+    </div>
+
+</div>
+
+
+<!-- ABOUT ME -->
+
+<section id="about">
+
+    <div class="section-title">
+        <h2>About Me</h2>
+        <p>Get to know more about me.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>Personal Information</h3>
+
+            <p><strong>Full Name:</strong>
+            Euchin Dale A. Castilla</p>
+
+            <p><strong>Age:</strong>
+            18 years old</p>
+
+            <p><strong>Address:</strong>
+            Inalmasinan, Caramoran, Catanduanes</p>
+
+            <p><strong>Email:</strong>
+            castilladaleee@gmail.com</p>
+
+            <p><strong>Career Goal:</strong>
+            IT Engineer</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Who Am I?</h3>
+
+            <p>
+                I am a college student who believes that learning
+                is a lifelong journey and that personal growth
+                comes through continuous learning and experience.
+                I am passionate about discovering new knowledge,
+                developing my skills, and exploring opportunities
+                that will help me grow both academically and
+                personally. I embrace challenges as opportunities
+                to improve myself, strengthen my abilities, and
+                become a more capable, responsible, and
+                well-rounded individual.
+            </p>
+
+            <p>
+                My main goal in life is to finish college, secure
+                a stable and decent-paying job, and become
+                financially independent. I want to build a career
+                that will allow me to support myself and, if given
+                the opportunity, pursue another degree to further
+                my education and improve my future. I aspire to
+                become successful not only for my own growth and
+                fulfillment but also to prove to those who doubt
+                my abilities that I am capable of achieving my
+                dreams. I believe that through hard work,
+                determination, and perseverance, I can overcome
+                challenges and turn my goals into reality.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+    <div class="section-title">
+        <h2>Educational Background</h2>
+        <p>My academic journey.</p>
+    </div>
+
+    <div class="card">
+
+        <h3>COLLEGE</h3>
+        <p>Catanduanes State University</p>
+        <p>1st Year | Bachelor of Science in Information Technology</p>
+
+        <br>
+
+        <h3>SENIOR HIGH SCHOOL</h3>
+        <p>Caramoran School of Fisheries</p>
+        <p>Computer System Servicing</p>
+
+        <br>
+
+        <h3>JUNIOR HIGH SCHOOL</h3>
+        <p>
+            Buyoan National High School <br>
+            Balibago Integrated High School <br>
+            Caramoran School of Fisheries
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- SKILLS AND EXPERIENCE -->
+
+<section id="skills">
+
+    <div class="section-title">
+        <h2>Skills & Experience</h2>
+        <p>My abilities and work experiences.</p>
+    </div>
+
+    <div class="grid">
+
+        <div class="card">
+
+            <h3>My Skills</h3>
+
+            <div class="skills">
+                <span>Communication</span>
+                <span>Teamwork</span>
+                <span>Time Management</span>
+                <span>Problem Solving</span>
+                <span>Basic Computer Skills</span>
+            </div>
+
+        </div>
+
+        <div class="card">
+
+            <h3>Work Experience</h3>
+
+            <p><strong>Cashier</strong></p>
+
+            <p>
+                I have experience working as a cashier
+                in a sari-sari store. This experience
+                helped me develop customer service,
+                communication, responsibility, and
+                money-handling skills.
+            </p>
+
+            <br>
+
+            <p><strong>Encoder</strong></p>
+
+            <p>
+                I also gained experience as an encoder
+                during senior high school, where I
+                developed basic computer and data-entry
+                skills.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CERTIFICATES -->
+
+<section id="certificates">
+
+    <div class="section-title">
+        <h2>My Certificates</h2>
+        <p>My official achievements and certifications.</p>
+    </div>
+
+    <div class="certificate-group">
+
+        <h3>TESDA National Certificate</h3>
+
+        <div class="certificates">
+
+            <div class="certificate">
+
+                <a href="images/nc2.jpg"
+                   target="_blank"
+                   class="certificate-image">
+
+                    <img src="images/nc2.jpg"
+                         alt="Official TESDA National Certificate NC II">
+
+                </a>
+
+                <div class="certificate-info">
+
+                    <h4>National Certificate II (NC II)</h4>
+
+                    <p>
+                        Technical Education and Skills Development Authority (TESDA)
+                    </p>
+
+                    <a href="images/nc2.jpg" target="_blank">
+                        View Certificate
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="section-title">
+        <h2>Contact Me</h2>
+        <p>Let's connect!</p>
+    </div>
+
+    <div class="card contact">
+
+        <p>
+            <strong>Email:</strong>
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=castilladaleee@gmail.com"
+               target="_blank" rel="noopener">
+                castilladaleee@gmail.com
+            </a>
+        </p>
+
+        <p>
+            <strong>Facebook:</strong>
+            <a href="https://www.facebook.com/share/19rZK4jxke/"
+               target="_blank" rel="noopener">
+                Visit my Facebook Profile
+            </a>
+        </p>
+
+        <p>
+            <strong>Instagram:</strong>
+            <a href="https://www.instagram.com/chndl_cstl?bqrl=MWFkdjh1ZDdxMjB0dw=="
+               target="_blank" rel="noopener">
+                Visit My Instagram Profile
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- BACK TO WELCOME BUTTON -->
+
+<div class="back-area">
+
+    <button class="back-btn"
+            onclick="backToWelcome()">
+        ↑ Back to Welcome Page
+    </button>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <p>
+        © 2026 Euchin Dale A. Castilla |
+        Personal Portfolio
+    </p>
+
+    <p>Thank you for visiting my website!</p>
+
+</footer>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+function openPortfolio() {
+
+    document.getElementById("welcome").style.display = "none";
+
+    document.getElementById("portfolio").style.display = "block";
+
+    window.scrollTo(0, 0);
+
+}
+
+function backToWelcome() {
+
+    document.getElementById("portfolio").style.display = "none";
+
+    document.getElementById("welcome").style.display = "flex";
+
+    window.scrollTo(0, 0);
+
+}
+
+</script>
+
+</body>
+</html>
